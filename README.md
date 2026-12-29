@@ -37,7 +37,7 @@ flowchart TD
 
 Docker Desktop (Win/mac) is NOT supported for the server: host networking must reach
 the physical LAN (see docs/network-configuration.md). Published image (v1.0.0 tag):
-`docker pull ghcr.io/<owner>/sip-video-lab:1.0.0` — runs without any SignalWire account.
+`docker pull ghcr.io/yigit2222/sip-video-docker:1.0.1` — runs without any SignalWire account.
 
 ## Documentation
 
