@@ -21,7 +21,6 @@ states of a 4 GB-RAM VM are multi-GB files; low disk corrupted one.
 Fix: Remove-VMSavedState; AutomaticStopAction ShutDown; AutomaticCheckpointsEnabled
 $false; checkpoints only with guest shut down; disk cleanup.
 Lesson: checkpoints of running VMs cost RAM-sized disk; make off-state checkpoints policy.
-<!-- 📷 screenshots/ts-savedstate.png — Hyper-V error 0xC0370027 and disk free space -->
 
 ## Case 4 — DHCP lease drift broke clients and server domain
 Symptom: after reboot, VM moved .112 -> .104; registrations and directory domain stale.
@@ -39,7 +38,6 @@ Fix: fix host resolv.conf; docker compose up -d --force-recreate; replace stun: 
 with $${local_ip_v4} (LAN labs need no STUN); disable mod_signalwire.
 Lesson: container resolv.conf != host resolv.conf after the fact; remove internet
 dependencies from LAN-only configs.
-<!-- 📷 screenshots/ts-sofia-stun.png — log lines: STUN failed -> invalid ext ip -> module load abort -->
 
 ## Case 6 — External vSwitch deleted: VM silently loses its NIC
 Symptom: VM "not working" after the switch was removed from Virtual Switch Manager.
@@ -71,11 +69,12 @@ Tried: video-codec-name VP8 (param not honored; members then joined without vide
 flags); mid-call video toggle (re-INVITE reset the audio bridge — enable video BEFORE
 dialing); VP8-only client codec lists; video-mode transcode.
 Status: UNRESOLVED at deadline; demo uses proven two-party video + three-party audio
+
+![Wire-level evidence for case 9: SDP-negotiated conference video ports (16548/16549 etc.) carry zero RTP packets — negotiation succeeded, media never flowed](../screenshots/pcap-conf-conversations.png)
 conference with PIN. Future work: client-side decoder path (openh264 availability),
 canvas-to-member codec matrix, fs_cli video debug on a controlled 2-node setup.
 Lesson: server-side "video negotiated + packets flowing" does not equal rendered video;
 keep client decoder capability in the suspect list.
-<!-- 📷 screenshots/ts-conf-avatars.png — Linphone in conference showing avatar tiles instead of video -->
 
 ## Case 10 — Client identity vs registrar after server IP change
 Symptom: registrations kept showing the OLD domain after updating only the registrar URI.

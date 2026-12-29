@@ -1,0 +1,5 @@
+.env
+*.log
+*.pcap
+config/freeswitch/conf/tls/
+*.pem

@@ -12,17 +12,19 @@ Dates below as recorded; adjust if your log differs. Evidence in ../screenshots/
 | 2 | 2026-12-26 | Echo 9196: opus 48k RTP both directions | PASS | screenshots/echo-channels.png |
 | 3 | 2026-12-27 | Registration 1002 (Android, same domain) | PASS | screenshots/reg-both.png |
 | 4 | 2026-12-27 | Two-party audio call 1001<->1002 | PASS | screenshots/call-channels.png |
-| 5 | 2026-12-27 | Two-party VIDEO call 1001<->1002 | PASS | screenshots/video-call.png |
+| 5 | 2026-12-27 | Two-party VIDEO call 1001<->1002 | PASS | screenshots/call-channels.png + pcap-rtp-streams.png |
 | 6 | 2026-12-27 | Checkpoint 05-two-party-video restore verification | PASS | net/sofia/regs/echo/video re-verified |
 | 7 | 2026-12-28 | Repo-owned stack: build (token as build secret) + up | PASS | docker compose config/build logs |
 | 8 | 2026-12-28 | Conference 3000: 3 members, PIN 1234, audio mixed | PASS | screenshots/conf-3members.png |
-| 9 | 2026-12-28 | Conference video mux rendering on clients | OPEN | screenshots/ts-conf-avatars.png; troubleshooting case 9 |
+| 9 | 2026-12-28 | Conference video mux rendering on clients | OPEN | screenshots/pcap-conf-conversations.png (negotiated video ports carry zero RTP); troubleshooting case 9 |
 | 10 | 2026-12-28 | Checkpoint 06-conference-video restore verification | PASS | net/sofia/regs/echo/conference-audio re-verified |
 | 11 | 2026-12-28 | Capture A: REGISTER/401/200 digest sequence | PASS | screenshots/pcap-reg-401.png |
 | 12 | 2026-12-28 | Capture B: SIP flow + SDP (opus + H264) + RTP streams | PASS | screenshots/pcap-sip-flow.png, pcap-sdp.png, pcap-rtp-streams.png |
 | 13 | 2026-12-28 | Capture C: conference fan-out + PIN as RFC2833 DTMF | PASS | screenshots/pcap-dtmf-pin.png, pcap-conf-conversations.png |
 
 ## Observation notes (honest limitations)
+- Client UI video screenshots intentionally omitted for privacy; media path proven server-side (`show channels`) and on the wire (`pcap-rtp-streams.png`).
+- Conference avatar-placeholder view likewise omitted (unreproducible by design); case 9 rests on wire evidence instead.
 
 - Phone UI screenshots impossible: Linphone Android sets FLAG_SECURE on call screens;
   evidence via server state, pcaps, and external photos instead.

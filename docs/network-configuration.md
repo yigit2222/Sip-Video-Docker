@@ -19,7 +19,6 @@ while building it are documented in `troubleshooting.md` (case numbers reference
                      └─ VM sip-lab (Debian 13) ....... 192.168.1.250 (STATIC)
                           └─ Docker: FreeSWITCH 1.11.5, network_mode: host
 
-<!-- 📷 screenshots/net-topology.png — topology diagram (draw.io or hand-drawn scan) -->
 
 ## 2. Addressing decisions
 
@@ -38,7 +37,7 @@ while building it are documented in `troubleshooting.md` (case numbers reference
         gateway 192.168.1.1
         dns-nameservers 192.168.1.1 1.1.1.1
 
-<!-- 📷 screenshots/net-vm-ip.png — VM: `ip -4 a show eth0` and `ip route` output -->
+![VM: `ip -4 a show eth0` and `ip route` output](../screenshots/net-vm-ip.png)
 
 ## 3. Hyper-V external switch
 
@@ -51,7 +50,7 @@ Rules learned the hard way (cases 1, 6):
   bridge; cosmetic, do not remove.
 - VirtualBox bridged-over-Wi-Fi does not pass DHCP under a Hyper-V-enabled host (case 1).
 
-<!-- 📷 screenshots/net-vswitch.png — Virtual Switch Manager showing External-LAN bound to Wi-Fi 2 -->
+![Virtual Switch Manager showing External-LAN bound to Wi-Fi 2](../screenshots/net-vswitch.png)
 
 ## 4. Docker networking
 
@@ -68,7 +67,7 @@ Rules learned the hard way (cases 1, 6):
 - Keep at most 3 checkpoints; C: free space >= 15 GB (4 GB-RAM checkpoints are heavy).
 - Never use the vmconnect pause/save button; stop via `shutdown -h now`.
 
-<!-- 📷 screenshots/net-registrations.png — `sofia status profile internal reg` showing client contacts from .110 and .102 -->
+![`sofia status profile internal reg` showing client contacts from .110 and .102](../screenshots/net-registrations.png)
 
 ## 6. Verify / reproduce
 
