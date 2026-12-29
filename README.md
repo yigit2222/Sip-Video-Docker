@@ -20,59 +20,13 @@ piece for public-sector video-conferencing (SEGBIS-class) engineering roles.
 
 ```mermaid
 flowchart TD
-    NET[Internet] --- RTR[ISP router 192.168.1.1 - DHCP + DNS]
-    RTR ---|Wi-Fi LAN 192.168.1.0/24| WIN[Windows host .110 - Linphone 1001, MicroSIP 1003, Wireshark]
-    RTR ---|Wi-Fi| AND[Galaxy A53 .102 - Linphone Android 1002]
-    RTR ---|Wi-Fi| VSW[Hyper-V external vSwitch External-LAN]
-    VSW --- VM[VM sip-lab .250 STATIC - Debian 13 + Docker]
-    VM --- FS[FreeSWITCH 1.11.5 container, network_mode host - SIP 5060/udp, RTP 16384-32768/udp]
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-
-
-```mermaid
-flowchart TD
-    NET[Internet] --- RTR[ISP router 192.168.1.1 - DHCP + DNS]
-    RTR ---|Wi-Fi LAN 192.168.1.0/24| WIN[Windows host .110 - Linphone 1001, MicroSIP 1003, Wireshark]
-    RTR ---|Wi-Fi| AND[Galaxy A53 .102 - Linphone Android 1002]
-    RTR ---|Wi-Fi| VSW[Hyper-V external vSwitch External-LAN]
-    VSW --- VM[VM sip-lab .250 STATIC - Debian 13 + Docker]
-    VM --- FS[FreeSWITCH 1.11.5 container, network_mode host - SIP 5060/udp, RTP 16384-32768/udp]
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-
-
-    LAN 192.168.1.0/24
-      Windows host (.110): Linphone 1001, MicroSIP 1003, Wireshark
-      Android (.102):      Linphone 1002
-      VM sip-lab (.250 static): Docker, FreeSWITCH, network_mode: host
-
+    NET[Internet] --- RTR["ISP router 192.168.1.1 - DHCP + DNS"]
+    RTR ---|Wi-Fi LAN 192.168.1.0/24| WIN["Windows host .110 - Linphone 1001, MicroSIP 1003, Wireshark"]
+    RTR ---|Wi-Fi| AND["Galaxy A53 .102 - Linphone Android 1002"]
+    RTR ---|Wi-Fi| VSW["Hyper-V external vSwitch External-LAN"]
+    VSW --- VM["VM sip-lab .250 STATIC - Debian 13 + Docker"]
+    VM --- FS["FreeSWITCH 1.11.5 container, network_mode host - SIP 5060/udp, RTP 16384-32768/udp"]
+```
 
 ## Quickstart (Linux + Docker Compose v2, LAN host)
 
