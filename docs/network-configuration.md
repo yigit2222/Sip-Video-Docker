@@ -67,7 +67,7 @@ Rules learned the hard way (cases 1, 6):
 - Keep at most 3 checkpoints; C: free space >= 15 GB (4 GB-RAM checkpoints are heavy).
 - Never use the vmconnect pause/save button; stop via `shutdown -h now`.
 
-![`sofia status profile internal reg` showing client contacts from .110 and .102](../screenshots/net-registrations.png)
+![`sofia status profile internal reg` showing client contacts from .110 and .102](../screenshots/reg-both.png)
 
 ## 6. Verify / reproduce
 
