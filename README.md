@@ -57,4 +57,9 @@ the physical LAN (see docs/network-configuration.md). Published image (v1.0.0 ta
 
 ## License
 
-MIT (configuration and docs). FreeSWITCH itself: MPL-2.0; base image packages: their own terms.
+- Original documentation, scripts and lab additions: **MIT** (see LICENSE).
+- Config files derived from FreeSWITCH vanilla configs remain **MPL-2.0**
+  (file-level copyleft); upstream notices preserved.
+- FreeSWITCH and base-image packages: their own licenses (FreeSWITCH: MPL-2.0).
+  The GHCR image redistributes them under those terms; educational lab image,
+  not a production distribution.
